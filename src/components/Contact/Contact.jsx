@@ -9,7 +9,7 @@ const Contact = ({ formData, setFormData, handleContactSubmit, isSubmitting }) =
                 <motion.div className="section-header" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                     <h2 className="section-title skills-intro">Let's <span>Connect</span></h2>
                     <div className="section-line"></div>
-                    <p className="section-desc">I'm currently open to new opportunities. Whether you have a project in mind or just want to say hi, feel free to reach out!</p>
+                    <p className="section-desc">I'm always open to exciting opportunities and collaborations. Whether you have a project in mind or just want to say hi, feel free to reach out!</p>
                 </motion.div>
                 <div className="contact-grid">
                     <motion.div className="contact-info" initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>

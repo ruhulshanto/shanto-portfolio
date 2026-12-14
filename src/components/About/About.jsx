@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaUser, FaGraduationCap, FaLanguage } from 'react-icons/fa';
+import { FaUser, FaGraduationCap, FaLanguage, FaBriefcase, FaCertificate } from 'react-icons/fa';
 import './About.css';
 
 const About = () => {
@@ -30,8 +30,23 @@ const About = () => {
                             <FaUser className="card-icon" />
                             <h3>Who I Am</h3>
                         </div>
-                        <p>I'm a passionate Full Stack Developer specializing in the MERN stack and Next.js. With a strong problem-solving mindset and dedication to writing clean, efficient code, I enjoy building responsive, scalable web applications.</p>
-                        <p>Currently pursuing my Bachelor's in Computer Science and Engineering at Southeast University, Dhaka, with an expected graduation in March 2026.</p>
+                        <p>I'm a Junior Software Developer with  1 year of professional experience developing and maintaining production-level Hospital Management Systems. Proficient in Laravel, PHP, React.js, Vue.js, Next.js, MySQL, and REST APIs, with a strong foundation in full-stack web development.</p>
+                        <p>Experienced in delivering scalable business modules, maintaining legacy systems, and collaborating within development teams. Passionate about building reliable software and continuously improving technical skills.</p>
+
+                        <div className="card-header" style={{ marginTop: '2rem' }}>
+                            <FaBriefcase className="card-icon" />
+                            <h3>Experience</h3>
+                        </div>
+                        <div className="edu-timeline">
+                            <div className="edu-item">
+                                <div className="edu-dot"></div>
+                                <div className="edu-content">
+                                    <h4>Junior Software Developer</h4>
+                                    <p className="edu-school">Vision Eye Hospital</p>
+                                    <p className="edu-detail">June 2026 – Present (6 Months) | Dhaka, Bangladesh</p>
+                                </div>
+                            </div>
+                        </div>
                     </motion.div>
 
                     <motion.div 
@@ -44,26 +59,42 @@ const About = () => {
                     >
                         <div className="card-header">
                             <FaGraduationCap className="card-icon" />
-                            <h3>Education & Skills</h3>
+                            <h3>Education</h3>
                         </div>
                         <div className="edu-timeline">
                             <div className="edu-item">
                                 <div className="edu-dot"></div>
                                 <div className="edu-content">
-                                    <h4>Diploma in Data Telecommunication</h4>
-                                    <p className="edu-school">Feni Computer Institute</p>
-                                    <p className="edu-detail">Completed: July 2021 | CGPA: 3.54/4.00</p>
+                                    <h4>B.Sc. in Computer Science &amp; Engineering</h4>
+                                    <p className="edu-school">Southeast University, Dhaka</p>
+                                    <p className="edu-detail">Graduated: June 2026 | CGPA: 3.41 / 4.00</p>
                                 </div>
                             </div>
                             <div className="edu-item">
                                 <div className="edu-dot"></div>
                                 <div className="edu-content">
-                                    <h4>BSc in Computer Science & Engineering</h4>
-                                    <p className="edu-school">Southeast University, Dhaka</p>
-                                    <p className="edu-detail">Expected: March 2026 | CGPA: 3.42/4.00</p>
+                                    <h4>Diploma in Data Telecommunication &amp; Networking Technology</h4>
+                                    <p className="edu-school">Feni Computer Institute, Feni</p>
+                                    <p className="edu-detail">Completed: July 2021 | CGPA: 3.54 / 4.00</p>
                                 </div>
                             </div>
                         </div>
+
+                        <div className="card-header" style={{ marginTop: '2rem' }}>
+                            <FaCertificate className="card-icon" />
+                            <h3>Certification</h3>
+                        </div>
+                        <div className="edu-timeline">
+                            <div className="edu-item">
+                                <div className="edu-dot"></div>
+                                <div className="edu-content">
+                                    <h4>Next Level Web Development</h4>
+                                    <p className="edu-school">Programming Hero</p>
+                                    <p className="edu-detail">Full Stack Web Development using React, Next.js, Node.js &amp; PostgreSQL</p>
+                                </div>
+                            </div>
+                        </div>
+
                         <div className="languages-section">
                             <div className="lang-header">
                                 <FaLanguage className="lang-icon" />
@@ -71,7 +102,9 @@ const About = () => {
                             </div>
                             <div className="lang-tags">
                                 <span className="lang-tag">Bengali (Native)</span>
-                                <span className="lang-tag">English (Intermediate B2)</span>
+                                <span className="lang-tag">English (Working Proficiency)</span>
+                                <span className="lang-tag">Japanese (N5)</span>
+                                <span className="lang-tag">Hindi (Conversational)</span>
                             </div>
                         </div>
                     </motion.div>

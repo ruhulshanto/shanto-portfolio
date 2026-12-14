@@ -17,7 +17,7 @@ const Footer = () => {
                         <div className="footer-logo">
                             <Logo size={36} iconColor="#ffffff" />
                         </div>
-                        <p className="footer-desc">Full Stack Developer crafting modern, scalable web applications with clean code and great user experiences.</p>
+                        <p className="footer-desc">Junior Software Developer crafting reliable, scalable web applications with Laravel, React, Next.js, and MySQL.</p>
                         <div className="footer-social">
                             <a href="https://linkedin.com/in/ruhul-amin-shanto" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn"><FaLinkedin /></a>
                             <a href="https://github.com/ruhulshanto" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub"><FaGithub /></a>
@@ -48,8 +48,8 @@ const Footer = () => {
                         >
                             <h4>Get In Touch</h4>
                             <a href="mailto:ruhulshanto8082@gmail.com" className="contact-link"><FaEnvelope /> ruhulshanto8082@gmail.com</a>
-                            <a href="tel:01628142448" className="contact-link"><FaPhone /> +880 1628-142448</a>
-                            <p><FaMapMarkerAlt /> Dhaka, Bangladesh</p>
+                            <a href="tel:+8801628142448" className="contact-link"><FaPhone /> +880 1628 142 448</a>
+                            <p><FaMapMarkerAlt /> Dhanmondi, Dhaka, Bangladesh</p>
                         </motion.div>
                     </div>
                 </div>

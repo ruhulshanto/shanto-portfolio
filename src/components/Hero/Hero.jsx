@@ -1,9 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaEnvelope, FaGithub, FaLinkedin, FaLaptopCode } from 'react-icons/fa';
-import { SiReact, SiNextdotjs, SiMongodb, SiJavascript, SiPostgresql } from 'react-icons/si';
+import { SiLaravel, SiReact, SiNextdotjs, SiMysql } from 'react-icons/si';
 import { useState, useEffect } from 'react';
 import './Hero.css';
-import { DiNodejsSmall } from 'react-icons/di';
 
 const Hero = ({ displayText, scrollToSection }) => {
     const reducedMotion = useReducedMotion();
@@ -11,9 +10,10 @@ const Hero = ({ displayText, scrollToSection }) => {
     const [isTypingComplete, setIsTypingComplete] = useState(false);
 
     const techStack = [
-        { icon: SiJavascript, label: 'JavaScript' },
+        { icon: SiLaravel, label: 'Laravel' },
         { icon: SiReact, label: 'React' },
-        { icon: SiNextdotjs, label: 'Next.js' }
+        { icon: SiNextdotjs, label: 'Next.js' },
+        { icon: SiMysql, label: 'MySQL' }
     ];
 
     // Typing animation effect
@@ -151,14 +151,14 @@ const Hero = ({ displayText, scrollToSection }) => {
                             className="subtitle"
                             variants={itemVariants}
                         >
-                            Full Stack Developer specializing in MERN Stack & Next.js
+                            Junior Software Developer | Laravel, React, Next.js &amp; MySQL
                         </motion.p>
 
                         <motion.p
                             className="description"
                             variants={itemVariants}
                         >
-                            Building modern, scalable web applications with clean code and great user experiences.
+                            With 1 year of professional experience developing and maintaining production-level Hospital Management Systems, scalable business modules, and full-stack web applications.
                         </motion.p>
 
                         <motion.div className="hero-tech-list" variants={itemVariants}>
@@ -278,9 +278,9 @@ const Hero = ({ displayText, scrollToSection }) => {
                                     animate={{ scale: 1 }}
                                     transition={{ delay: 1.7, type: "spring", stiffness: 200 }}
                                 >
-                                    1+
+                                    6+
                                 </motion.span>
-                                <span className="stat-label">Years</span>
+                                <span className="stat-label">Months Exp.</span>
                             </motion.div>
                             <motion.div
                                 className="stat-item"
@@ -293,9 +293,9 @@ const Hero = ({ displayText, scrollToSection }) => {
                                     animate={{ scale: 1 }}
                                     transition={{ delay: 1.9, type: "spring", stiffness: 200 }}
                                 >
-                                    100%
+                                    18+
                                 </motion.span>
-                                <span className="stat-label">Clients</span>
+                                <span className="stat-label">Technologies</span>
                             </motion.div>
                         </motion.div>
                     </motion.div>
@@ -326,7 +326,7 @@ const Hero = ({ displayText, scrollToSection }) => {
                         >
                             <img
                                 src="https://i.ibb.co.com/Sw9Ff6St/shanto-Img.jpg"
-                                alt="Shanto"
+                                alt="Ruhul Amin Shanto"
                             />
                             <motion.div
                                 className="image-overlay"
@@ -352,8 +352,8 @@ const Hero = ({ displayText, scrollToSection }) => {
                                 transition: { type: "spring", stiffness: 260 }
                             } : {}}
                         >
-                            <DiNodejsSmall className="badge-icon" />
-                            Full Stack Developer
+                            <FaLaptopCode className="badge-icon" />
+                            Junior Software Developer
                         </motion.div>
                     </motion.div>
                 </div>

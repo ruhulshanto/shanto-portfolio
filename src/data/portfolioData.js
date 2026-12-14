@@ -58,9 +58,9 @@ export const projects = [
 ];
 
 export const skills = {
-    frontend: ["HTML5", "CSS3", "Tailwind CSS", "JavaScript (ES6+)", "React.js", "Next.js"],
-    backend: ["Node.js", "Express.js"],
-    database: ["MongoDB", "PostgreSQL", "Prisma ORM"],
-    tools: ["Firebase", "Git/GitHub", "Vercel", "REST APIs", "JWT Authentication"],
-    payment: ["Stripe"]
+    frontend: ["JavaScript", "TypeScript", "React.js", "Vue.js", "Next.js"],
+    backend: ["PHP", "Laravel", "Node.js", "Express.js"],
+    database: ["MySQL", "PostgreSQL", "MongoDB"],
+    ormAndAuth: ["Prisma ORM", "Eloquent ORM", "Better Auth", "JWT"],
+    tools: ["Git/GitHub", "Firebase", "Vercel", "Postman", "AI-assisted Tools"]
 };
