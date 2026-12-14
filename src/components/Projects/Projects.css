@@ -154,7 +154,15 @@
     color: #ffffff;
 }
 
-/* Compact Filter Chips */
+/* Compact Filter Chips with Smooth Horizontal Scroll */
+.sidebar-filter-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
 .sidebar-filter-strip {
     display: flex;
     align-items: center;
@@ -162,14 +170,51 @@
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding-bottom: 2px;
+    padding: 2px 0;
+    flex: 1;
+    min-width: 0;
+    cursor: grab;
+    user-select: none;
+}
+
+.sidebar-filter-strip:active {
+    cursor: grabbing;
 }
 
 .sidebar-filter-strip::-webkit-scrollbar {
     display: none;
 }
 
+.filter-scroll-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: all 0.2s ease;
+}
+
+.dark .filter-scroll-btn {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+}
+
+.filter-scroll-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
 .sidebar-filter-chip {
+    flex-shrink: 0;
     padding: 0.32rem 0.72rem;
     border-radius: 999px;
     border: 1px solid rgba(15, 23, 42, 0.08);

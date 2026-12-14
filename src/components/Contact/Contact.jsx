@@ -45,48 +45,53 @@ const Contact = ({ formData, setFormData, handleContactSubmit, isSubmitting }) =
                     </motion.div>
                     <motion.div className="contact-form-container" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
                         <h3 className="column-title">Write me your project</h3>
-                        <form onSubmit={handleContactSubmit} className="contact-form-minimal">
-                            <div className="minimal-input-group">
-                                <label>Name</label>
-                                <input 
-                                    type="text" 
-                                    placeholder="Insert your Name" 
-                                    value={formData.name}
-                                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                                    required 
-                                />
-                            </div>
-                            <div className="minimal-input-group">
-                                <label>Email</label>
-                                <input 
-                                    type="email" 
-                                    placeholder="Insert your email" 
-                                    value={formData.email}
-                                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                                    required 
-                                />
-                            </div>
-                            <div className="minimal-input-group">
-                                <label>Project</label>
-                                <textarea 
-                                    rows="6" 
-                                    placeholder="Write your project" 
-                                    value={formData.message}
-                                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                                    required
-                                ></textarea>
-                            </div>
-                            <button type="submit" className="minimal-submit-btn" disabled={isSubmitting}>
-                                {isSubmitting ? (
-                                    <span className="btn-content"><span className="loader"></span> Sending...</span>
-                                ) : (
-                                    <span className="btn-content">
-                                        Send Message 
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                                    </span>
-                                )}
-                            </button>
-                        </form>
+                        <div className="contact-form-card">
+                            <form onSubmit={handleContactSubmit} className="contact-form-minimal">
+                                <div className="minimal-input-group">
+                                    <label htmlFor="contact-name">Name</label>
+                                    <input
+                                        id="contact-name"
+                                        type="text"
+                                        placeholder="Insert your name"
+                                        value={formData.name}
+                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                        required
+                                    />
+                                </div>
+                                <div className="minimal-input-group">
+                                    <label htmlFor="contact-email">Email</label>
+                                    <input
+                                        id="contact-email"
+                                        type="email"
+                                        placeholder="Insert your email"
+                                        value={formData.email}
+                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                        required
+                                    />
+                                </div>
+                                <div className="minimal-input-group">
+                                    <label htmlFor="contact-message">Project</label>
+                                    <textarea
+                                        id="contact-message"
+                                        rows="6"
+                                        placeholder="Write your project details"
+                                        value={formData.message}
+                                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                        required
+                                    ></textarea>
+                                </div>
+                                <button type="submit" className="minimal-submit-btn" disabled={isSubmitting}>
+                                    {isSubmitting ? (
+                                        <span className="btn-content"><span className="loader"></span> Sending...</span>
+                                    ) : (
+                                        <span className="btn-content">
+                                            Send Message
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                        </span>
+                                    )}
+                                </button>
+                            </form>
+                        </div>
                     </motion.div>
                 </div>
             </div>

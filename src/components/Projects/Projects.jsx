@@ -29,9 +29,9 @@ import {
     Code2,
     ExternalLink,
     Globe,
+    Layers,
     Lock,
     Search,
-    Sparkles,
     X,
     Zap,
 } from 'lucide-react';
@@ -144,9 +144,13 @@ const Projects = ({ projects = [] }) => {
     const [activeFilter, setActiveFilter] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [canScrollFiltersLeft, setCanScrollFiltersLeft] = useState(false);
+    const [canScrollFiltersRight, setCanScrollFiltersRight] = useState(false);
     const listRef = useRef(null);
+    const filterStripRef = useRef(null);
     const itemRefs = useRef([]);
     const isFirstRender = useRef(true);
+    const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
 
     // Auto-build compact filter tabs from projects
     const filterTabs = useMemo(() => {
@@ -177,13 +181,79 @@ const Projects = ({ projects = [] }) => {
 
         return [
             { key: 'All', label: 'All', count: projects.length },
-            ...sorted.slice(0, 4).map((key) => ({
+            ...sorted.slice(0, 10).map((key) => ({
                 key,
                 label: labels.get(key),
                 count: counts.get(key),
             })),
         ];
     }, [projects]);
+
+    const updateFilterScrollState = () => {
+        const el = filterStripRef.current;
+        if (!el) return;
+        setCanScrollFiltersLeft(el.scrollLeft > 2);
+        setCanScrollFiltersRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    };
+
+    useEffect(() => {
+        const el = filterStripRef.current;
+        updateFilterScrollState();
+        window.addEventListener('resize', updateFilterScrollState);
+
+        if (!el) {
+            return () => window.removeEventListener('resize', updateFilterScrollState);
+        }
+
+        const onWheel = (e) => {
+            if (el.scrollWidth <= el.clientWidth) return;
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                e.preventDefault();
+                el.scrollLeft += e.deltaY;
+            }
+        };
+
+        el.addEventListener('wheel', onWheel, { passive: false });
+        return () => {
+            window.removeEventListener('resize', updateFilterScrollState);
+            el.removeEventListener('wheel', onWheel);
+        };
+    }, [filterTabs]);
+
+    const scrollFiltersBy = (amount) => {
+        const el = filterStripRef.current;
+        if (!el) return;
+        el.scrollBy({ left: amount, behavior: 'smooth' });
+    };
+
+    const handleFilterMouseDown = (e) => {
+        const el = filterStripRef.current;
+        if (!el) return;
+        dragState.current = {
+            isDown: true,
+            startX: e.pageX - el.offsetLeft,
+            scrollLeft: el.scrollLeft,
+            moved: false,
+        };
+    };
+
+    const handleFilterMouseMove = (e) => {
+        const el = filterStripRef.current;
+        if (!el || !dragState.current.isDown) return;
+        const x = e.pageX - el.offsetLeft;
+        const walk = x - dragState.current.startX;
+        if (Math.abs(walk) > 4) {
+            dragState.current.moved = true;
+            el.scrollLeft = dragState.current.scrollLeft - walk;
+        }
+    };
+
+    const handleFilterMouseUpOrLeave = () => {
+        dragState.current.isDown = false;
+        setTimeout(() => {
+            dragState.current.moved = false;
+        }, 0);
+    };
 
     // Filtered projects list
     const filteredProjects = useMemo(() => {
@@ -327,22 +397,59 @@ const Projects = ({ projects = [] }) => {
                                 )}
                             </div>
 
-                            <div className="sidebar-filter-strip" role="tablist">
-                                {filterTabs.map((tab) => {
-                                    const isActive = activeFilter === tab.key;
-                                    return (
-                                        <button
-                                            key={tab.key}
-                                            type="button"
-                                            role="tab"
-                                            aria-selected={isActive}
-                                            className={`sidebar-filter-chip ${isActive ? 'active' : ''}`}
-                                            onClick={() => handleSelectFilter(tab.key)}
-                                        >
-                                            {tab.label}
-                                        </button>
-                                    );
-                                })}
+                            <div className="sidebar-filter-wrap">
+                                {canScrollFiltersLeft && (
+                                    <button
+                                        type="button"
+                                        className="filter-scroll-btn left"
+                                        onClick={() => scrollFiltersBy(-140)}
+                                        aria-label="Scroll filters left"
+                                    >
+                                        <ChevronLeft size={14} />
+                                    </button>
+                                )}
+
+                                <div
+                                    ref={filterStripRef}
+                                    className="sidebar-filter-strip"
+                                    role="tablist"
+                                    onScroll={updateFilterScrollState}
+                                    onMouseDown={handleFilterMouseDown}
+                                    onMouseMove={handleFilterMouseMove}
+                                    onMouseUp={handleFilterMouseUpOrLeave}
+                                    onMouseLeave={handleFilterMouseUpOrLeave}
+                                >
+                                    {filterTabs.map((tab) => {
+                                        const isActive = activeFilter === tab.key;
+                                        return (
+                                            <button
+                                                key={tab.key}
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={isActive}
+                                                className={`sidebar-filter-chip ${isActive ? 'active' : ''}`}
+                                                onClick={() => {
+                                                    if (!dragState.current.moved) {
+                                                        handleSelectFilter(tab.key);
+                                                    }
+                                                }}
+                                            >
+                                                {tab.label}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                {canScrollFiltersRight && (
+                                    <button
+                                        type="button"
+                                        className="filter-scroll-btn right"
+                                        onClick={() => scrollFiltersBy(140)}
+                                        aria-label="Scroll filters right"
+                                    >
+                                        <ChevronRight size={14} />
+                                    </button>
+                                )}
                             </div>
                         </div>
 
@@ -509,7 +616,7 @@ const Projects = ({ projects = [] }) => {
                                     transition={{ duration: 0.24, ease: 'easeOut' }}
                                 >
                                     {(() => {
-                                        const { name, subtitle } = parseProjectTitle(
+                                        const { name } = parseProjectTitle(
                                             activeProject.title
                                         );
                                         const techInfos = (activeProject.tech || []).map(
@@ -523,13 +630,6 @@ const Projects = ({ projects = [] }) => {
                                                 {/* Stage Hero Banner */}
                                                 <div className="stage-hero">
                                                     <div className="stage-hero-text">
-                                                        <div className="stage-eyebrow-pill">
-                                                            <span className="live-pulse-dot"></span>
-                                                            <span>PROJECT {numFormatted}</span>
-                                                            <span className="eyebrow-sep">•</span>
-                                                            <span>{subtitle}</span>
-                                                        </div>
-
                                                         <h3 className="stage-project-title">
                                                             {name}
                                                         </h3>
@@ -572,7 +672,7 @@ const Projects = ({ projects = [] }) => {
                                                 <div className="stage-bento-grid">
                                                     <div className="stage-panel features-panel">
                                                         <div className="stage-panel-header">
-                                                            <Sparkles size={15} />
+                                                            <Layers size={15} />
                                                             <h4>Key Highlights &amp; Architecture</h4>
                                                         </div>
                                                         <ul className="stage-feature-list">
